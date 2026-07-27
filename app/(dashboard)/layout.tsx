@@ -13,6 +13,7 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
+import { AuthGuard } from "@/components/auth-guard"
 
 export default function DashboardLayout({
   children,
@@ -43,7 +44,7 @@ export default function DashboardLayout({
             </Breadcrumb>
           </div>
         </header>
-        {children}
+        <AuthGuard>{children}</AuthGuard>
       </SidebarInset>
     </SidebarProvider>
   )
