@@ -1,5 +1,5 @@
-import { LoginForm } from "@/components/login-form"
-import { LoginRedirect } from "@/components/login-redirect"
+import { LoginForm } from "@/components/login-form";
+import { LoginRedirect } from "@/components/login-redirect";
 
 export default function LoginPage() {
   return (
@@ -9,5 +9,5 @@ export default function LoginPage() {
         <LoginForm />
       </div>
     </div>
-  )
+  );
 }

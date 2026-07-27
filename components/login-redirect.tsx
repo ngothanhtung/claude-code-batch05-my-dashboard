@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import { useRouter } from "next/navigation"
-import * as React from "react"
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
-import { useAuth } from "@/components/auth-provider"
+import { useAuth } from "@/components/auth-provider";
 
 export function LoginRedirect({ to = "/dashboard" }: { to?: string }) {
-  const { user, loading } = useAuth()
-  const router = useRouter()
+  const { user, loading } = useAuth();
+  const router = useRouter();
 
   React.useEffect(() => {
     if (!loading && user) {
-      router.replace(to)
+      router.replace(to);
     }
-  }, [user, loading, router, to])
+  }, [user, loading, router, to]);
 
-  return null
+  return null;
 }

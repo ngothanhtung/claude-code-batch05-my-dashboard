@@ -1,10 +1,10 @@
-"use client"
+"use client";
 
-import { useRouter } from "next/navigation"
-import * as React from "react"
+import { useRouter } from "next/navigation";
+import * as React from "react";
 
-import { useAuth } from "@/components/auth-provider"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { useAuth } from "@/components/auth-provider";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,13 +13,13 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
 import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
-} from "@/components/ui/sidebar"
+} from "@/components/ui/sidebar";
 import {
   BadgeCheckIcon,
   BellIcon,
@@ -27,21 +27,21 @@ import {
   CreditCardIcon,
   LogOutIcon,
   SparklesIcon,
-} from "lucide-react"
+} from "lucide-react";
 
 export function NavUser() {
-  const { user, signOut } = useAuth()
-  const { isMobile } = useSidebar()
-  const router = useRouter()
+  const { user, signOut } = useAuth();
+  const { isMobile } = useSidebar();
+  const router = useRouter();
 
-  const name = user?.displayName || user?.email?.split("@")[0] || "User"
-  const email = user?.email || ""
-  const avatar = user?.photoURL || ""
-  const initials = name.slice(0, 2).toUpperCase()
+  const name = user?.displayName || user?.email?.split("@")[0] || "User";
+  const email = user?.email || "";
+  const avatar = user?.photoURL || "";
+  const initials = name.slice(0, 2).toUpperCase();
 
   async function handleLogout() {
-    await signOut()
-    router.replace("/login")
+    await signOut();
+    router.replace("/login");
   }
 
   return (
@@ -114,5 +114,5 @@ export function NavUser() {
         </DropdownMenu>
       </SidebarMenuItem>
     </SidebarMenu>
-  )
+  );
 }

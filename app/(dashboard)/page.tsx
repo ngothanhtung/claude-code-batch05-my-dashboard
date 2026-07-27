@@ -8,5 +8,5 @@ export default function HomePage() {
       </div>
       <div className="min-h-screen flex-1 rounded-xl bg-muted/50 md:min-h-min" />
     </div>
-  )
+  );
 }

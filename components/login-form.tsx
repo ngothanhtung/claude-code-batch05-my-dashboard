@@ -1,60 +1,60 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { useRouter } from "next/navigation"
+import * as React from "react";
+import { useRouter } from "next/navigation";
 
-import { cn } from "@/lib/utils"
-import { useAuth } from "@/components/auth-provider"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
+import { cn } from "@/lib/utils";
+import { useAuth } from "@/components/auth-provider";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
   FieldSeparator,
-} from "@/components/ui/field"
-import { Input } from "@/components/ui/input"
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const router = useRouter()
-  const { signInWithEmail, signInWithGoogle } = useAuth()
-  const [error, setError] = React.useState<string | null>(null)
-  const [isLoading, setIsLoading] = React.useState(false)
+  const router = useRouter();
+  const { signInWithEmail, signInWithGoogle } = useAuth();
+  const [error, setError] = React.useState<string | null>(null);
+  const [isLoading, setIsLoading] = React.useState(false);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    setError(null)
-    setIsLoading(true)
+    event.preventDefault();
+    setError(null);
+    setIsLoading(true);
 
-    const formData = new FormData(event.currentTarget)
-    const email = formData.get("email") as string
-    const password = formData.get("password") as string
+    const formData = new FormData(event.currentTarget);
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
 
     try {
-      await signInWithEmail(email, password)
-      router.push("/dashboard")
+      await signInWithEmail(email, password);
+      router.push("/dashboard");
     } catch (err) {
-      setError(getFirebaseErrorMessage(err))
+      setError(getFirebaseErrorMessage(err));
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }
 
   async function handleGoogleSignIn() {
-    setError(null)
-    setIsLoading(true)
+    setError(null);
+    setIsLoading(true);
 
     try {
-      await signInWithGoogle()
-      router.push("/dashboard")
+      await signInWithGoogle();
+      router.push("/dashboard");
     } catch (err) {
-      setError(getFirebaseErrorMessage(err))
+      setError(getFirebaseErrorMessage(err));
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }
 
@@ -117,10 +117,7 @@ export function LoginForm({
                   onClick={handleGoogleSignIn}
                   disabled={isLoading}
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                  >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path
                       d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"
                       fill="currentColor"
@@ -154,32 +151,33 @@ export function LoginForm({
         and{" "}
         <a href="#" className="underline-offset-2 hover:underline">
           Privacy Policy
-        </a>.
+        </a>
+        .
       </FieldDescription>
     </div>
-  )
+  );
 }
 
 function getFirebaseErrorMessage(error: unknown): string {
   if (error instanceof Error) {
-    const code = (error as { code?: string }).code
+    const code = (error as { code?: string }).code;
     switch (code) {
       case "auth/invalid-email":
-        return "Invalid email address."
+        return "Invalid email address.";
       case "auth/user-disabled":
-        return "This account has been disabled."
+        return "This account has been disabled.";
       case "auth/user-not-found":
-        return "No account found with this email."
+        return "No account found with this email.";
       case "auth/wrong-password":
       case "auth/invalid-credential":
-        return "Invalid email or password."
+        return "Invalid email or password.";
       case "auth/too-many-requests":
-        return "Too many attempts. Please try again later."
+        return "Too many attempts. Please try again later.";
       case "auth/popup-closed-by-user":
-        return "Sign-in popup closed before completion."
+        return "Sign-in popup closed before completion.";
       default:
-        return error.message
+        return error.message;
     }
   }
-  return "An unexpected error occurred. Please try again."
+  return "An unexpected error occurred. Please try again.";
 }

@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
@@ -8,61 +8,63 @@ import {
   signOut as firebaseSignOut,
   User,
   GoogleAuthProvider,
-} from "firebase/auth"
+} from "firebase/auth";
 
-import { auth } from "@/lib/firebase"
+import { auth } from "@/lib/firebase";
 
 type AuthContextValue = {
-  user: User | null
-  loading: boolean
-  signInWithEmail: (email: string, password: string) => Promise<void>
-  signInWithGoogle: () => Promise<void>
-  signOut: () => Promise<void>
-}
+  user: User | null;
+  loading: boolean;
+  signInWithEmail: (email: string, password: string) => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
+  signOut: () => Promise<void>;
+};
 
-const AuthContext = React.createContext<AuthContextValue | undefined>(undefined)
+const AuthContext = React.createContext<AuthContextValue | undefined>(
+  undefined,
+);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = React.useState<User | null>(null)
-  const [loading, setLoading] = React.useState(true)
+  const [user, setUser] = React.useState<User | null>(null);
+  const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser)
-      setLoading(false)
-    })
+      setUser(currentUser);
+      setLoading(false);
+    });
 
-    return () => unsubscribe()
-  }, [])
+    return () => unsubscribe();
+  }, []);
 
   const signInWithEmail = React.useCallback(
     async (email: string, password: string) => {
-      await signInWithEmailAndPassword(auth, email, password)
+      await signInWithEmailAndPassword(auth, email, password);
     },
-    []
-  )
+    [],
+  );
 
   const signInWithGoogle = React.useCallback(async () => {
-    const provider = new GoogleAuthProvider()
-    await signInWithPopup(auth, provider)
-  }, [])
+    const provider = new GoogleAuthProvider();
+    await signInWithPopup(auth, provider);
+  }, []);
 
   const signOut = React.useCallback(async () => {
-    await firebaseSignOut(auth)
-  }, [])
+    await firebaseSignOut(auth);
+  }, []);
 
   const value = React.useMemo(
     () => ({ user, loading, signInWithEmail, signInWithGoogle, signOut }),
-    [user, loading, signInWithEmail, signInWithGoogle, signOut]
-  )
+    [user, loading, signInWithEmail, signInWithGoogle, signOut],
+  );
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {
-  const context = React.useContext(AuthContext)
+  const context = React.useContext(AuthContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider")
+    throw new Error("useAuth must be used within an AuthProvider");
   }
-  return context
+  return context;
 }
